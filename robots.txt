@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://gamevault.example/sitemap.xml

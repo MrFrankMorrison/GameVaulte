@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400" role="img" aria-label="Обкладинка гри Frostpunk 2">
+<rect width="600" height="400" fill="#2b3d4f"/>
+<rect x="14" y="14" width="572" height="372" fill="none" stroke="#e8eef2" stroke-opacity=".38"/>
+<text x="40" y="210" font-family="Bahnschrift Condensed, Arial Narrow, sans-serif" font-size="60" font-weight="700" fill="#e8eef2">Frostpunk 2</text>
+<line x1="40" y1="316" x2="560" y2="316" stroke="#e8eef2" stroke-opacity=".38"/>
+<text x="40" y="358" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#e8eef2" fill-opacity=".85">Стратегія</text>
+<rect x="472" y="338" width="4" height="26" fill="#e8eef2"/><rect x="485" y="338" width="6" height="26" fill="#e8eef2"/><rect x="498" y="338" width="8" height="26" fill="#e8eef2"/><rect x="511" y="338" width="4" height="26" fill="#e8eef2"/><rect x="524" y="338" width="6" height="26" fill="#e8eef2"/><rect x="537" y="338" width="8" height="26" fill="#e8eef2"/><rect x="550" y="338" width="4" height="26" fill="#e8eef2"/>
+<text x="472" y="378" font-family="Segoe UI, Arial, sans-serif" font-size="10" letter-spacing="2" fill="#e8eef2" fill-opacity=".6">GAMEVAULT</text>
+</svg>

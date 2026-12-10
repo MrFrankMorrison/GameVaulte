@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://gamevault.example/</loc></url>
+  <url><loc>https://gamevault.example/catalog/</loc></url>
+  <url><loc>https://gamevault.example/cart/</loc></url>
+  <url><loc>https://gamevault.example/cart/checkout.html</loc></url>
+  <url><loc>https://gamevault.example/account/login.html</loc></url>
+  <url><loc>https://gamevault.example/account/orders.html</loc></url>
+  <url><loc>https://gamevault.example/account/library.html</loc></url>
+  <url><loc>https://gamevault.example/admin/</loc></url>
+</urlset>

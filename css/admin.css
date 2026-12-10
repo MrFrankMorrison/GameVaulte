@@ -1,0 +1,247 @@
+/* GameVault — адміністративна панель і кабінет */
+
+.admin {
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+  margin: 26px 0 44px;
+}
+
+.admin-nav {
+  position: sticky;
+  top: 96px;
+  padding: 14px 0;
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
+}
+
+.admin-nav a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 0;
+  color: var(--ink);
+  font-size: 15px;
+  text-decoration: none;
+  border-bottom: 1px solid var(--rule);
+}
+
+.admin-nav a:last-child {
+  border-bottom: 0;
+}
+
+.admin-nav a:hover {
+  color: var(--brand);
+}
+
+.admin-nav a[aria-current="page"] {
+  color: var(--brand);
+  font-weight: 600;
+  box-shadow: inset 2px 0 0 var(--brand);
+  padding-left: 10px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0;
+  margin-bottom: 28px;
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
+}
+
+.stat {
+  padding: 16px 18px 18px;
+}
+
+.stat + .stat {
+  border-left: 1px solid var(--rule);
+}
+
+.stat span {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.stat strong {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--disp);
+  font-size: 32px;
+  line-height: 1;
+}
+
+.stat em {
+  display: inline-block;
+  margin-top: 4px;
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--success);
+}
+
+.admin-panel {
+  border: 1px solid var(--ink);
+  background: transparent;
+  overflow: hidden;
+}
+
+.admin-panel__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--ink);
+}
+
+.admin-panel__head h2 {
+  font-size: 24px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.admin-table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 11px 18px;
+  text-align: left;
+  border-bottom: 1px solid var(--rule);
+  white-space: nowrap;
+}
+
+.admin-table th {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-2);
+  letter-spacing: 0.02em;
+  background: var(--paper-2);
+}
+
+.admin-table td:first-child {
+  font-weight: 600;
+}
+
+.admin-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border: 1px solid transparent;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status--on {
+  border-color: #2f6b4a;
+  background: rgba(111, 227, 161, 0.12);
+  color: #8ff0bb;
+}
+
+.status--off {
+  border-color: var(--rule);
+  background: var(--paper-2);
+  color: var(--ink-2);
+}
+
+.account-layout {
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+  margin: 26px 0 44px;
+}
+
+.account-list {
+  display: grid;
+  gap: 0;
+  border-top: 2px solid var(--ink);
+}
+
+.order-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--rule);
+  background: transparent;
+}
+
+.order-card h3 {
+  font-size: 20px;
+  margin-bottom: 3px;
+}
+
+.order-card p {
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.order-card .status {
+  justify-self: end;
+}
+
+.library-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 28px 22px;
+}
+
+@media (max-width: 960px) {
+  .admin,
+  .account-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .admin-nav {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 24px;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stat:nth-child(3) {
+    border-left: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .admin-nav {
+    grid-template-columns: 1fr;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .stat + .stat {
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .order-card {
+    grid-template-columns: 1fr;
+  }
+
+  .order-card .status {
+    justify-self: start;
+  }
+}

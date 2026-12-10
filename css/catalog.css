@@ -1,0 +1,457 @@
+/* GameVault — каталог і сторінка гри */
+
+.catalog-layout {
+  display: grid;
+  grid-template-columns: 272px minmax(0, 1fr);
+  gap: 36px;
+  align-items: start;
+  margin-bottom: 44px;
+}
+
+.filters {
+  position: sticky;
+  top: 96px;
+  padding: 20px 20px 24px;
+  border: 1px solid var(--ink);
+  background: var(--paper-3);
+}
+
+.filters__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--ink);
+}
+
+.filters__head h2 {
+  font-size: 26px;
+}
+
+.filters__head a {
+  font-size: 13px;
+}
+
+.filters fieldset + fieldset {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
+}
+
+.filters legend {
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 38px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.check input {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  appearance: none;
+  display: grid;
+  place-items: center;
+  border: 1px solid #4a5058;
+  background: #0e1013;
+  cursor: pointer;
+}
+
+.check input:checked {
+  border-color: var(--brand);
+  background: var(--brand);
+}
+
+.check input:checked::after {
+  content: "";
+  width: 9px;
+  height: 5px;
+  border-left: 2px solid #0b0c0e;
+  border-bottom: 2px solid #0b0c0e;
+  transform: rotate(-45deg) translateY(-1px);
+}
+
+.range {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.range input[type="range"] {
+  width: 100%;
+  accent-color: var(--brand);
+}
+
+.range__labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.filters .btn {
+  margin-top: 20px;
+}
+
+.catalog-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.catalog-toolbar p {
+  color: var(--ink-2);
+  font-size: 15px;
+}
+
+.sort {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.sort select {
+  min-height: 36px;
+  padding: 6px 30px 6px 10px;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--paper-3);
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: flex-start;
+  margin-top: 30px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+}
+
+.pagination a,
+.pagination span {
+  min-width: 38px;
+  height: 38px;
+  padding: 0 10px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--ink);
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.pagination a:hover {
+  border-color: var(--ink);
+  color: var(--brand);
+}
+
+.pagination [aria-current="page"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+/* ---------- сторінка гри ---------- */
+.game-top {
+  display: grid;
+  grid-template-columns: minmax(0, 580px) minmax(0, 1fr);
+  gap: 38px;
+  align-items: start;
+  margin-bottom: 34px;
+}
+
+.gallery__main {
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border: 1px solid var(--ink);
+  background: var(--paper-2);
+}
+
+.gallery__main img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gallery__thumbs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.gallery__thumbs button {
+  padding: 0;
+  aspect-ratio: 3 / 2;
+  border: 1px solid var(--rule);
+  border-radius: 0;
+  overflow: hidden;
+  background: none;
+  cursor: pointer;
+}
+
+.gallery__thumbs button[aria-pressed="true"] {
+  border: 2px solid var(--ink);
+}
+
+.gallery__thumbs img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.game-info h1 {
+  font-size: clamp(34px, 3.6vw, 50px);
+  margin-bottom: 8px;
+}
+
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+
+.rating svg {
+  color: var(--brand);
+}
+
+.rating strong {
+  color: var(--ink);
+  font-family: var(--disp);
+  font-size: 20px;
+}
+
+.game-price {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding: 14px 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.game-price strong {
+  font-family: var(--disp);
+  font-size: clamp(30px, 3vw, 38px);
+}
+
+.game-price s {
+  color: var(--ink-2);
+  font-size: 17px;
+}
+
+.game-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.game-actions .btn {
+  flex: 1 1 190px;
+}
+
+.specs {
+  padding: 2px 16px;
+  border: 1px solid var(--ink);
+  background: transparent;
+}
+
+.specs div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 11px 0;
+  font-size: 15px;
+}
+
+.specs div + div {
+  border-top: 1px solid var(--rule);
+}
+
+.specs dt {
+  color: var(--ink-2);
+}
+
+.specs dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+}
+
+.tabs {
+  margin-top: 6px;
+}
+
+.tabs__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 26px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--ink);
+}
+
+.tabs__nav button {
+  position: relative;
+  padding: 10px 0;
+  border: 0;
+  background: none;
+  color: var(--ink-2);
+  font-family: var(--disp);
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tabs__nav button:hover {
+  color: var(--brand);
+}
+
+.tabs__nav button[aria-selected="true"] {
+  color: var(--ink);
+}
+
+.tabs__nav button[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 3px;
+  background: var(--ink);
+}
+
+.tabs__panel {
+  max-width: 860px;
+  color: #c9cec4;
+}
+
+.tabs__panel p + p {
+  margin-top: 12px;
+}
+
+.tabs__panel h3 {
+  margin: 18px 0 8px;
+  font-size: 20px;
+}
+
+.tabs__panel ul {
+  list-style: disc;
+  padding-left: 20px;
+  color: #c9cec4;
+}
+
+.tabs__panel li + li {
+  margin-top: 5px;
+}
+
+.review {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.review__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 3px;
+}
+
+.review__head strong {
+  font-size: 16px;
+}
+
+.review__head span {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.review p {
+  color: #c9cec4;
+}
+
+.similar {
+  margin: 42px 0 6px;
+}
+
+@media (max-width: 1100px) {
+  .catalog-layout {
+    grid-template-columns: 240px minmax(0, 1fr);
+  }
+
+  .game-top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .catalog-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .filters {
+    position: static;
+  }
+
+  .filters__body {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 28px;
+  }
+
+  .filters__body fieldset + fieldset {
+    margin-top: 12px;
+    padding-top: 12px;
+  }
+
+  .filters .btn {
+    max-width: 280px;
+    margin-top: 14px;
+  }
+}
+
+@media (max-width: 640px) {
+  .filters__body {
+    grid-template-columns: 1fr;
+  }
+
+  .game-actions .btn {
+    flex: 1 1 100%;
+  }
+
+  .tabs__nav {
+    gap: 18px;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+  }
+
+  .tabs__nav button {
+    font-size: 18px;
+    white-space: nowrap;
+  }
+}

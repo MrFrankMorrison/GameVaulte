@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400" role="img" aria-label="Обкладинка гри Sekiro">
+<rect width="600" height="400" fill="#8a3b1e"/>
+<rect x="14" y="14" width="572" height="372" fill="none" stroke="#f3e6d6" stroke-opacity=".38"/>
+<text x="40" y="210" font-family="Bahnschrift Condensed, Arial Narrow, sans-serif" font-size="60" font-weight="700" fill="#f3e6d6">Sekiro</text>
+<line x1="40" y1="316" x2="560" y2="316" stroke="#f3e6d6" stroke-opacity=".38"/>
+<text x="40" y="358" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#f3e6d6" fill-opacity=".85">Екшн</text>
+<rect x="472" y="338" width="4" height="26" fill="#f3e6d6"/><rect x="485" y="338" width="6" height="26" fill="#f3e6d6"/><rect x="498" y="338" width="8" height="26" fill="#f3e6d6"/><rect x="511" y="338" width="4" height="26" fill="#f3e6d6"/><rect x="524" y="338" width="6" height="26" fill="#f3e6d6"/><rect x="537" y="338" width="8" height="26" fill="#f3e6d6"/><rect x="550" y="338" width="4" height="26" fill="#f3e6d6"/>
+<text x="472" y="378" font-family="Segoe UI, Arial, sans-serif" font-size="10" letter-spacing="2" fill="#f3e6d6" fill-opacity=".6">GAMEVAULT</text>
+</svg>

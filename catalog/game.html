@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="uk"><head>
+<!-- Статична версія верстки без JavaScript -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elden Ring — GameVault</title>
+<meta name="description" content="Картка гри: опис, системні вимоги, відгуки та схожі ігри.">
+<link rel="icon" href="../img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/styles.css">
+<link rel="stylesheet" href="../css/catalog.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Перейти до вмісту</a>
+<header class="header">
+  <div class="container header-inner">
+    <a class="logo" href="../index.html">
+      <img src="../img/logo.svg" alt="" width="40" height="40">
+      <span>GameVault</span>
+    </a>
+    <button class="burger" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="site-nav"><span></span></button>
+    <nav class="nav" id="site-nav" aria-label="Головна навігація">
+      <a href="../catalog/index.html" aria-current="page">Каталог</a>
+      <a href="../catalog/index.html?tag=new">Новинки</a>
+      <a href="../catalog/index.html?tag=sale">Знижки</a>
+      <a href="../catalog/index.html#genres">Жанри</a>
+    </nav>
+    <form class="search" role="search" action="../catalog/" method="get">
+      <label class="visually-hidden" for="q">Пошук ігор</label>
+      <input id="q" name="q" type="search" placeholder="Пошук ігор, жанрів…" autocomplete="off">
+      <button type="submit" aria-label="Знайти"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg></button>
+    </form>
+    <div class="actions">
+      <a class="cart-link" href="../cart/index.html">Кошик <span class="badge" data-cart-count="" hidden="">0</span></a>
+      <a class="icon-link" href="../account/login.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"></path></svg><span>Увійти</span></a>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<div class="container">
+  <nav class="breadcrumbs" aria-label="Навігаційний ланцюжок">
+    <a href="../index.html">Головна</a><span>/</span>
+    <a href="../catalog/index.html">Каталог</a><span>/</span>
+    <span id="crumb-title">Elden Ring</span>
+  </nav>
+  <div id="game-root"><div class="game-top"><div class="gallery"><div class="gallery__main"><img id="shot-main" src="../img/covers/cover-5.svg" alt="Зображення гри Elden Ring" width="1280" height="720"></div><div class="gallery__thumbs" role="group" aria-label="Галерея зображень"><button type="button" data-shot="../img/covers/cover-5.svg" aria-pressed="true" aria-label="Обкладинка"><img src="../img/covers/cover-5.svg" alt="" width="320" height="180" loading="lazy"></button><button type="button" data-shot="../img/screens/shot-1.svg" aria-pressed="false" aria-label="Ігровий процес"><img src="../img/screens/shot-1.svg" alt="" width="320" height="180" loading="lazy"></button><button type="button" data-shot="../img/screens/shot-2.svg" aria-pressed="false" aria-label="Локація"><img src="../img/screens/shot-2.svg" alt="" width="320" height="180" loading="lazy"></button><button type="button" data-shot="../img/screens/shot-3.svg" aria-pressed="false" aria-label="Бій"><img src="../img/screens/shot-3.svg" alt="" width="320" height="180" loading="lazy"></button></div></div><div class="game-info"><h1>Elden Ring</h1><p class="rating"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"></path></svg><strong>4.8</strong><span>· 2&nbsp;341 відгуків</span></p><p class="game-price"><strong>1&nbsp;899 ₴</strong><s>2&nbsp;399 ₴</s></p><div class="game-actions"><button class="btn btn-primary" type="button" data-add="elden-ring">Купити</button><button class="btn btn-secondary" type="button" data-wish="">♥ У список бажань</button></div><dl class="specs"><div><dt>Платформа</dt><dd>PC (Steam)</dd></div><div><dt>Мова</dt><dd>Українська</dd></div><div><dt>Вікове обмеження</dt><dd>16+</dd></div><div><dt>Розробник</dt><dd>FromSoftware</dd></div><div><dt>Дата виходу</dt><dd>20.11.2026</dd></div></dl></div></div><div class="tabs"><div class="tabs__nav" role="tablist" aria-label="Інформація про гру"><button type="button" role="tab" id="tab-about" aria-controls="panel-about" aria-selected="true">Опис</button><button type="button" role="tab" id="tab-req" aria-controls="panel-req" aria-selected="false">Системні вимоги</button><button type="button" role="tab" id="tab-rev" aria-controls="panel-rev" aria-selected="false">Відгуки</button></div><div class="tabs__panel" role="tabpanel" id="panel-about" aria-labelledby="tab-about"><p>Elden Ring — рольова гра з відкритим світом від FromSoftware та Джорджа Мартіна. Досліджуйте Проміжні землі, збирайте фрагменти Кільця Елден і боріться з легендарними босами.</p><p>Доступні різні класи героїв, зброя, магія та кооперативний режим для двох гравців. Світ реагує на ваші дії, а необов’язкові локації приховують найсильніші нагороди.</p><h3>Особливості</h3><ul><li>Відкритий світ без швів</li><li>Кооператив до двох гравців</li><li>Понад 100 босів</li><li>Українська локалізація</li></ul></div><div class="tabs__panel" role="tabpanel" id="panel-req" aria-labelledby="tab-req" hidden=""><h3>Мінімальні</h3><ul><li>Windows 10 64-bit</li><li>Intel Core i5-8400 / Ryzen 5 2600</li><li>12 ГБ RAM</li><li>GeForce GTX 1060 6 ГБ</li><li>60 ГБ на диску</li></ul><h3>Рекомендовані</h3><ul><li>Windows 11 64-bit</li><li>Intel Core i7-10700 / Ryzen 7 3700X</li><li>16 ГБ RAM</li><li>GeForce RTX 3060 8 ГБ</li><li>60 ГБ SSD</li></ul></div><div class="tabs__panel" role="tabpanel" id="panel-rev" aria-labelledby="tab-rev" hidden=""><article class="review"><div class="review__head"><strong>Олександр К.</strong><span>28.11.2026 · 5/5</span></div><p>Одна з найкращих покупок за рік: атмосфера, музика й боси на висоті.</p></article><article class="review"><div class="review__head"><strong>Марія Л.</strong><span>21.11.2026 · 4/5</span></div><p>Складно, але захопливо. Українська локалізація якісна, оптимізація стабільна.</p></article><article class="review"><div class="review__head"><strong>Дмитро С.</strong><span>12.11.2026 · 5/5</span></div><p>Ключ активувався одразу, підтримка відповіла за кілька хвилин.</p></article></div></div><section class="similar"><div class="section-head"><h2>Схожі ігри</h2><a class="section-link" href="../catalog/index.html">Увесь каталог</a></div><div class="grid-cards"><article class="game-card"><div class="game-card__cover"><a href="../catalog/game.html?id=dark-souls-3" aria-label="Dark Souls III"><img src="../img/covers/cover-7.svg" alt="Обкладинка гри Dark Souls III" loading="lazy" width="600" height="400"></a></div><div class="game-card__body"><h3 class="game-card__title"><a href="../catalog/game.html?id=dark-souls-3">Dark Souls III</a></h3><p class="game-card__meta">Екшн</p><div class="game-card__footer"><p class="price">899 ₴</p><button class="btn btn-sm btn-primary" type="button" data-add="dark-souls-3">Купити</button></div></div></article><article class="game-card"><div class="game-card__cover"><span class="game-card__badge">−31%</span><a href="../catalog/game.html?id=sekiro" aria-label="Sekiro"><img src="../img/covers/cover-8.svg" alt="Обкладинка гри Sekiro" loading="lazy" width="600" height="400"></a></div><div class="game-card__body"><h3 class="game-card__title"><a href="../catalog/game.html?id=sekiro">Sekiro</a></h3><p class="game-card__meta">Екшн</p><div class="game-card__footer"><p class="price">1&nbsp;099 ₴<s class="price-old">1&nbsp;599 ₴</s></p><button class="btn btn-sm btn-primary" type="button" data-add="sekiro">Купити</button></div></div></article><article class="game-card"><div class="game-card__cover"><a href="../catalog/game.html?id=hades-2" aria-label="Hades II"><img src="../img/covers/cover-2.svg" alt="Обкладинка гри Hades II" loading="lazy" width="600" height="400"></a></div><div class="game-card__body"><h3 class="game-card__title"><a href="../catalog/game.html?id=hades-2">Hades II</a></h3><p class="game-card__meta">Рогалик</p><div class="game-card__footer"><p class="price">749 ₴</p><button class="btn btn-sm btn-primary" type="button" data-add="hades-2">Купити</button></div></div></article><article class="game-card"><div class="game-card__cover"><span class="game-card__badge">−20%</span><a href="../catalog/game.html?id=frostpunk-2" aria-label="Frostpunk 2"><img src="../img/covers/cover-3.svg" alt="Обкладинка гри Frostpunk 2" loading="lazy" width="600" height="400"></a></div><div class="game-card__body"><h3 class="game-card__title"><a href="../catalog/game.html?id=frostpunk-2">Frostpunk 2</a></h3><p class="game-card__meta">Стратегія</p><div class="game-card__footer"><p class="price">1&nbsp;199 ₴<s class="price-old">1&nbsp;499 ₴</s></p><button class="btn btn-sm btn-primary" type="button" data-add="frostpunk-2">Купити</button></div></div></article></div></section></div>
+</div>
+</main>
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="logo" href="../index.html">
+          <img src="../img/logo.svg" alt="" width="36" height="36"><span>GameVault</span>
+        </a>
+        <p class="footer-tagline">Your ultimate gaming archive</p>
+        <p>Магазин відеоігор з миттєвою доставкою цифрових ключів на e-mail.</p>
+      </div>
+      <div>
+        <h3>Каталог</h3>
+        <ul>
+          <li><a href="../catalog/index.html">Усі ігри</a></li>
+          <li><a href="../catalog/index.html?tag=new">Новинки</a></li>
+          <li><a href="../catalog/index.html?tag=sale">Знижки</a></li>
+          <li><a href="../catalog/index.html?genre=RPG">RPG</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Кабінет</h3>
+        <ul>
+          <li><a href="../account/login.html">Вхід</a></li>
+          <li><a href="../account/orders.html">Замовлення</a></li>
+          <li><a href="../account/library.html">Бібліотека</a></li>
+          <li><a href="../cart/index.html">Кошик</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Допомога</h3>
+        <ul>
+          <li><a href="../cart/checkout.html">Оплата</a></li>
+          <li><a href="../404.html">Доставка</a></li>
+          <li><a href="../admin/index.html">Адміністратор</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year="">2026</span> GameVault</span>
+      <span class="footer-links"><a href="../404.html">Про магазин</a><a href="../404.html">Контакти</a><a href="../cart/checkout.html">Доставка й оплата</a></span>
+    </div>
+  </div>
+</footer>
+</body></html>
