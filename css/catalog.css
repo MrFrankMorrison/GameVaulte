@@ -455,3 +455,47 @@
     white-space: nowrap;
   }
 }
+
+/* ---------- ПР18: оцінка RAWG у картці гри ---------- */
+.rawg-panel {
+  padding: 16px 18px;
+  border: 1px solid var(--rule);
+  background: var(--paper-2);
+}
+.rawg-panel p { margin: 0 0 8px; }
+.rawg-panel__score {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 22px;
+  color: var(--ink);
+}
+.rawg-panel__score span { font-size: 13px; color: var(--ink-2); }
+.rawg-panel .btn { margin-top: 2px; }
+.game-top--backdrop {
+  position: relative;
+  isolation: isolate;
+  padding: 22px;
+  margin: 0 -22px 34px;
+  border: 1px solid var(--rule);
+  overflow: hidden;
+  background: var(--paper-2);
+}
+.game-top--backdrop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: var(--game-bg) center / cover no-repeat;
+  opacity: .28;
+}
+.game-top--backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(11,12,14,.97) 0%, rgba(11,12,14,.82) 48%, rgba(11,12,14,.95) 100%);
+}
+@media (max-width: 760px) {
+  .game-top--backdrop { padding: 14px; margin: 0 -14px 28px; }
+}

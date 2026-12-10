@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="uk"><head>
-<!-- Статична версія верстки без JavaScript -->
+<html lang="uk">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Каталог ігор — GameVault</title>
@@ -8,30 +8,33 @@
 <link rel="icon" href="../img/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../css/styles.css">
 <link rel="stylesheet" href="../css/catalog.css">
+<link rel="stylesheet" href="../css/refresh.css">
+<link rel="preconnect" href="https://media.rawg.io" crossorigin>
+<link rel="dns-prefetch" href="https://media.rawg.io">
 </head>
 <body>
 <a class="skip-link" href="#main">Перейти до вмісту</a>
 <header class="header">
   <div class="container header-inner">
     <a class="logo" href="../index.html">
-      <img src="../img/logo.svg" alt="" width="40" height="40">
+      <img src="../img/logo.svg" alt="" width="40" height="40" decoding="async">
       <span>GameVault</span>
     </a>
     <button class="burger" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="site-nav"><span></span></button>
     <nav class="nav" id="site-nav" aria-label="Головна навігація">
-      <a href="../catalog/index.html" aria-current="page">Каталог</a>
-      <a href="../catalog/index.html?tag=new">Новинки</a>
-      <a href="../catalog/index.html?tag=sale">Знижки</a>
-      <a href="../catalog/index.html#genres">Жанри</a>
+      <a href="../catalog/" aria-current="page">Каталог</a>
+      <a href="../catalog/?tag=new">Новинки</a>
+      <a href="../catalog/?tag=sale">Знижки</a>
+      <a href="../catalog/#genres">Жанри</a>
     </nav>
     <form class="search" role="search" action="../catalog/" method="get">
       <label class="visually-hidden" for="q">Пошук ігор</label>
       <input id="q" name="q" type="search" placeholder="Пошук ігор, жанрів…" autocomplete="off">
-      <button type="submit" aria-label="Знайти"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg></button>
+      <button type="submit" aria-label="Знайти"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
     </form>
     <div class="actions">
-      <a class="cart-link" href="../cart/index.html">Кошик <span class="badge" data-cart-count="" hidden="">0</span></a>
-      <a class="icon-link" href="../account/login.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"></path></svg><span>Увійти</span></a>
+      <a class="cart-link" href="../cart/">Кошик <span class="badge" data-cart-count hidden>0</span></a>
+      <a class="icon-link" href="../account/login.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg><span>Увійти</span></a>
     </div>
   </div>
 </header>
@@ -47,23 +50,23 @@
     <form class="filters" id="filters" action="" method="get" aria-label="Фільтри каталогу">
       <div class="filters__head">
         <h2 id="genres">Фільтри</h2>
-        <a href="../catalog/index.html">Скинути</a>
+        <a href="../catalog/">Скинути</a>
       </div>
       <input type="hidden" name="tag" value="">
       <div class="filters__body">
         <fieldset>
           <legend>Жанр</legend>
-          <label class="check"><input type="checkbox" name="genre" value="Екшн"><span>Екшн</span></label><label class="check"><input type="checkbox" name="genre" value="RPG"><span>RPG</span></label><label class="check"><input type="checkbox" name="genre" value="Стратегія"><span>Стратегія</span></label><label class="check"><input type="checkbox" name="genre" value="Рогалик"><span>Рогалик</span></label><label class="check"><input type="checkbox" name="genre" value="Космос"><span>Космос</span></label><label class="check"><input type="checkbox" name="genre" value="Інді"><span>Інді</span></label>
+          <div class="check-list" id="genre-filters"></div>
         </fieldset>
         <fieldset>
           <legend>Платформа</legend>
-          <label class="check"><input type="checkbox" name="platform" value="PC"><span>PC</span></label><label class="check"><input type="checkbox" name="platform" value="PlayStation"><span>PlayStation</span></label><label class="check"><input type="checkbox" name="platform" value="Xbox"><span>Xbox</span></label><label class="check"><input type="checkbox" name="platform" value="Nintendo"><span>Nintendo</span></label>
+          <div class="check-list" id="platform-filters"></div>
         </fieldset>
         <fieldset>
           <legend>Ціна</legend>
           <div class="range">
-            <input type="range" name="max" min="0" max="5000" step="100" value="5000" aria-label="Максимальна ціна">
-            <div class="range__labels"><span>0 ₴</span><span id="price-value">5&nbsp;000 ₴</span></div>
+            <input id="max-price" type="range" name="max" min="0" max="0" step="100" value="0" aria-label="Максимальна ціна">
+            <div class="range__labels"><span>0 ₴</span><span id="price-value">0 ₴</span></div>
           </div>
         </fieldset>
       </div>
@@ -72,7 +75,7 @@
 
     <div>
       <div class="catalog-toolbar">
-        <p id="result-count">Знайдено 8 ігор</p>
+        <p id="result-count">Завантаження каталогу…</p>
         <label class="sort">Сортування:
           <select id="sort" name="sort">
             <option value="pop">Популярні</option>
@@ -83,8 +86,8 @@
           </select>
         </label>
       </div>
-      <div class="grid-cards" id="catalog-grid"><article class="game-card"><div class="game-card__cover"><span class="game-card__badge">−21%</span><a href="../catalog/game.html?id=elden-ring" aria-label="Elden Ring"><img src="../img/covers/cover-5.svg" alt="Обкладинка гри Elden Ring" loading="lazy" width="600" height="400"></a></div><div class="game-card__body"><h3 class="game-card__title"><a href="../catalog/game.html?id=elden-ring">Elden Ring</a></h3><p class="game-card__meta">Екшн</p><div class="game-card__footer"><p class="price">1&nbsp;899 ₴<s class="price-old">2&nbsp;399 ₴</s></p><button class="btn btn-sm btn-primary" type="button" data-add="elden-ring">Купити</button></div></div></article><article class="game-card"><div class="game-card__cover"><a href="../catalog/game.html?id=baldurs-gate-3" aria-label="Baldur's Gate 3"><img src="../img/covers/cover-1.svg" alt="Обкладинка гри Baldur's Gate 3" loading="lazy" width="600" height="400"></a></div><div class="game-card__body"><h3 class="game-card__title"><a href="../catalog/game.html?id=baldurs-gate-3">Baldur's Gate 3</a></h3><p class="game-card__meta">RPG</p><div class="game-card__footer"><p class="price">1&nbsp;499 ₴</p><button class="btn btn-sm btn-primary" type="button" data-add="baldurs-gate-3">Купити</button></div></div></article><article class="game-card"><div class="game-card__cover"><span class="game-card__badge">−44%</span><a href="../catalog/game.html?id=cyberpunk-2077" aria-label="Cyberpunk 2077"><img src="../img/covers/cover-4.svg" alt="Обкладинка гри Cyberpunk 2077" loading="lazy" width="600" height="400"></a></div><div class="game-card__body"><h3 class="game-card__title"><a href="../catalog/game.html?id=cyberpunk-2077">Cyberpunk 2077</a></h3><p class="game-card__meta">RPG</p><div class="game-card__footer"><p class="price">999 ₴<s class="price-old">1&nbsp;799 ₴</s></p><button class="btn btn-sm btn-primary" type="button" data-add="cyberpunk-2077">Купити</button></div></div></article><article class="game-card"><div class="game-card__cover"><a href="../catalog/game.html?id=hades-2" aria-label="Hades II"><img src="../img/covers/cover-2.svg" alt="Обкладинка гри Hades II" loading="lazy" width="600" height="400"></a></div><div class="game-card__body"><h3 class="game-card__title"><a href="../catalog/game.html?id=hades-2">Hades II</a></h3><p class="game-card__meta">Рогалик</p><div class="game-card__footer"><p class="price">749 ₴</p><button class="btn btn-sm btn-primary" type="button" data-add="hades-2">Купити</button></div></div></article><article class="game-card"><div class="game-card__cover"><span class="game-card__badge">−20%</span><a href="../catalog/game.html?id=frostpunk-2" aria-label="Frostpunk 2"><img src="../img/covers/cover-3.svg" alt="Обкладинка гри Frostpunk 2" loading="lazy" width="600" height="400"></a></div><div class="game-card__body"><h3 class="game-card__title"><a href="../catalog/game.html?id=frostpunk-2">Frostpunk 2</a></h3><p class="game-card__meta">Стратегія</p><div class="game-card__footer"><p class="price">1&nbsp;199 ₴<s class="price-old">1&nbsp;499 ₴</s></p><button class="btn btn-sm btn-primary" type="button" data-add="frostpunk-2">Купити</button></div></div></article><article class="game-card"><div class="game-card__cover"><a href="../catalog/game.html?id=dark-souls-3" aria-label="Dark Souls III"><img src="../img/covers/cover-7.svg" alt="Обкладинка гри Dark Souls III" loading="lazy" width="600" height="400"></a></div><div class="game-card__body"><h3 class="game-card__title"><a href="../catalog/game.html?id=dark-souls-3">Dark Souls III</a></h3><p class="game-card__meta">Екшн</p><div class="game-card__footer"><p class="price">899 ₴</p><button class="btn btn-sm btn-primary" type="button" data-add="dark-souls-3">Купити</button></div></div></article></div>
-      <nav class="pagination" id="pagination" aria-label="Сторінки каталогу"><span aria-current="page">1</span><a href="index.html?page=2">2</a></nav>
+      <div class="grid-cards" id="catalog-grid"></div>
+      <nav class="pagination" id="pagination" aria-label="Сторінки каталогу"></nav>
     </div>
   </div>
 </div>
@@ -94,18 +97,18 @@
     <div class="footer-grid">
       <div class="footer-about">
         <a class="logo" href="../index.html">
-          <img src="../img/logo.svg" alt="" width="36" height="36"><span>GameVault</span>
+          <img src="../img/logo.svg" alt="" width="36" height="36" decoding="async"><span>GameVault</span>
         </a>
         <p class="footer-tagline">Your ultimate gaming archive</p>
-        <p>Магазин відеоігор з миттєвою доставкою цифрових ключів на e-mail.</p>
+        <p>Магазин відеоігор з особистою бібліотекою та оплатою з балансу гаманця.</p>
       </div>
       <div>
         <h3>Каталог</h3>
         <ul>
-          <li><a href="../catalog/index.html">Усі ігри</a></li>
-          <li><a href="../catalog/index.html?tag=new">Новинки</a></li>
-          <li><a href="../catalog/index.html?tag=sale">Знижки</a></li>
-          <li><a href="../catalog/index.html?genre=RPG">RPG</a></li>
+          <li><a href="../catalog/">Усі ігри</a></li>
+          <li><a href="../catalog/?tag=new">Новинки</a></li>
+          <li><a href="../catalog/?tag=sale">Знижки</a></li>
+          <li><a href="../catalog/?genre=RPG">RPG</a></li>
         </ul>
       </div>
       <div>
@@ -114,22 +117,28 @@
           <li><a href="../account/login.html">Вхід</a></li>
           <li><a href="../account/orders.html">Замовлення</a></li>
           <li><a href="../account/library.html">Бібліотека</a></li>
-          <li><a href="../cart/index.html">Кошик</a></li>
+          <li><a href="../cart/">Кошик</a></li>
         </ul>
       </div>
       <div>
         <h3>Допомога</h3>
         <ul>
           <li><a href="../cart/checkout.html">Оплата</a></li>
-          <li><a href="../404.html">Доставка</a></li>
-          <li><a href="../admin/index.html">Адміністратор</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© <span data-year="">2026</span> GameVault</span>
-      <span class="footer-links"><a href="../404.html">Про магазин</a><a href="../404.html">Контакти</a><a href="../cart/checkout.html">Доставка й оплата</a></span>
+      <span>© <span data-year>2026</span> GameVault</span>
+      <span class="footer-links"><a href="../404.html">Про магазин</a><a href="../404.html">Контакти</a><a href="../cart/checkout.html">Оплата</a></span>
     </div>
   </div>
 </footer>
-</body></html>
+<script>window.GV_BASE = "../";</script>
+<script src="../js/api.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/accounts.js"></script>
+<script src="../js/catalog.js"></script>
+<script src="../js/notifications.js"></script>
+<script src="../js/support.js"></script>
+</body>
+</html>

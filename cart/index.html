@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="uk"><head>
-<!-- Статична версія верстки без JavaScript -->
+<html lang="uk">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Кошик — GameVault</title>
@@ -8,30 +8,33 @@
 <link rel="icon" href="../img/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../css/styles.css">
 
+<link rel="stylesheet" href="../css/refresh.css">
+<link rel="preconnect" href="https://media.rawg.io" crossorigin>
+<link rel="dns-prefetch" href="https://media.rawg.io">
 </head>
 <body>
 <a class="skip-link" href="#main">Перейти до вмісту</a>
 <header class="header">
   <div class="container header-inner">
     <a class="logo" href="../index.html">
-      <img src="../img/logo.svg" alt="" width="40" height="40">
+      <img src="../img/logo.svg" alt="" width="40" height="40" decoding="async">
       <span>GameVault</span>
     </a>
     <button class="burger" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="site-nav"><span></span></button>
     <nav class="nav" id="site-nav" aria-label="Головна навігація">
-      <a href="../catalog/index.html">Каталог</a>
-      <a href="../catalog/index.html?tag=new">Новинки</a>
-      <a href="../catalog/index.html?tag=sale">Знижки</a>
-      <a href="../catalog/index.html#genres">Жанри</a>
+      <a href="../catalog/">Каталог</a>
+      <a href="../catalog/?tag=new">Новинки</a>
+      <a href="../catalog/?tag=sale">Знижки</a>
+      <a href="../catalog/#genres">Жанри</a>
     </nav>
     <form class="search" role="search" action="../catalog/" method="get">
       <label class="visually-hidden" for="q">Пошук ігор</label>
       <input id="q" name="q" type="search" placeholder="Пошук ігор, жанрів…" autocomplete="off">
-      <button type="submit" aria-label="Знайти"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg></button>
+      <button type="submit" aria-label="Знайти"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
     </form>
     <div class="actions">
-      <a class="cart-link" href="../cart/index.html">Кошик <span class="badge" data-cart-count="">2</span></a>
-      <a class="icon-link" href="../account/login.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"></path></svg><span>Увійти</span></a>
+      <a class="cart-link" href="../cart/">Кошик <span class="badge" data-cart-count hidden>0</span></a>
+      <a class="icon-link" href="../account/login.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg><span>Увійти</span></a>
     </div>
   </div>
 </header>
@@ -39,7 +42,7 @@
 
 <div class="container">
   <div class="steps" aria-label="Кроки оформлення"><div class="step is-active"><span class="step__num">1</span><span>Кошик</span></div><span class="step__line" aria-hidden="true"></span><div class="step"><span class="step__num">2</span><span>Оформлення</span></div><span class="step__line" aria-hidden="true"></span><div class="step"><span class="step__num">3</span><span>Підтвердження</span></div></div>
-  <div id="cart-root" class="cart-layout"><div class="cart-list"><article class="cart-item" data-id="elden-ring"><a class="cart-item__cover" href="../catalog/game.html?id=elden-ring" aria-hidden="true" tabindex="-1"><img src="../img/covers/cover-5.svg" alt="" width="200" height="200"></a><div><h3 class="cart-item__title"><a href="../catalog/game.html?id=elden-ring">Elden Ring</a></h3><p class="cart-item__meta">PC · Екшн</p><div class="qty"><button type="button" data-delta="-1" aria-label="Зменшити кількість">−</button><span>1</span><button type="button" data-delta="1" aria-label="Збільшити кількість">+</button></div></div><div class="cart-item__side"><p class="price">1&nbsp;899 ₴</p><button class="remove" type="button" data-remove="">Видалити</button></div></article><article class="cart-item" data-id="cyberpunk-2077"><a class="cart-item__cover" href="../catalog/game.html?id=cyberpunk-2077" aria-hidden="true" tabindex="-1"><img src="../img/covers/cover-4.svg" alt="" width="200" height="200"></a><div><h3 class="cart-item__title"><a href="../catalog/game.html?id=cyberpunk-2077">Cyberpunk 2077</a></h3><p class="cart-item__meta">PC · RPG</p><div class="qty"><button type="button" data-delta="-1" aria-label="Зменшити кількість">−</button><span>1</span><button type="button" data-delta="1" aria-label="Збільшити кількість">+</button></div></div><div class="cart-item__side"><p class="price">999 ₴</p><button class="remove" type="button" data-remove="">Видалити</button></div></article><p><a href="../catalog/index.html">Продовжити покупки</a></p><p class="field-note">Ключі надходять на e-mail одразу після оплати.</p></div><aside class="summary" aria-label="Підсумок замовлення"><h2>Ваше замовлення</h2><div class="summary-row"><span>Товари (2)</span><strong>2&nbsp;898 ₴</strong></div><div class="summary-row"><span>Знижка (GV10)</span><strong class="positive">−290 ₴</strong></div><div class="summary-row"><span>Доставка</span><strong>Безкоштовно</strong></div><div class="summary-total"><span>До сплати</span><strong>2&nbsp;608 ₴</strong></div><div class="trust"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l7 3v6c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6l7-3z"></path><path d="m9 12 2 2 4-4"></path></svg>Оплата через захищене з’єднання</div><form class="promo" id="promo-form"><label class="visually-hidden" for="promo">Промокод</label><input id="promo" name="promo" type="text" placeholder="Промокод" value="GV10"><button class="btn-ghost" type="submit">Застосувати</button></form><p class="field-note">Демо-промокод: GV10 — знижка 10%.</p><a class="btn btn-primary btn-block" href="../cart/checkout.html">Оформити замовлення</a></aside></div>
+  <div id="cart-root" class="cart-layout"></div>
 </div>
 </main>
 <footer class="footer">
@@ -47,18 +50,18 @@
     <div class="footer-grid">
       <div class="footer-about">
         <a class="logo" href="../index.html">
-          <img src="../img/logo.svg" alt="" width="36" height="36"><span>GameVault</span>
+          <img src="../img/logo.svg" alt="" width="36" height="36" decoding="async"><span>GameVault</span>
         </a>
         <p class="footer-tagline">Your ultimate gaming archive</p>
-        <p>Магазин відеоігор з миттєвою доставкою цифрових ключів на e-mail.</p>
+        <p>Магазин відеоігор з особистою бібліотекою та оплатою з балансу гаманця.</p>
       </div>
       <div>
         <h3>Каталог</h3>
         <ul>
-          <li><a href="../catalog/index.html">Усі ігри</a></li>
-          <li><a href="../catalog/index.html?tag=new">Новинки</a></li>
-          <li><a href="../catalog/index.html?tag=sale">Знижки</a></li>
-          <li><a href="../catalog/index.html?genre=RPG">RPG</a></li>
+          <li><a href="../catalog/">Усі ігри</a></li>
+          <li><a href="../catalog/?tag=new">Новинки</a></li>
+          <li><a href="../catalog/?tag=sale">Знижки</a></li>
+          <li><a href="../catalog/?genre=RPG">RPG</a></li>
         </ul>
       </div>
       <div>
@@ -67,22 +70,28 @@
           <li><a href="../account/login.html">Вхід</a></li>
           <li><a href="../account/orders.html">Замовлення</a></li>
           <li><a href="../account/library.html">Бібліотека</a></li>
-          <li><a href="../cart/index.html">Кошик</a></li>
+          <li><a href="../cart/">Кошик</a></li>
         </ul>
       </div>
       <div>
         <h3>Допомога</h3>
         <ul>
           <li><a href="../cart/checkout.html">Оплата</a></li>
-          <li><a href="../404.html">Доставка</a></li>
-          <li><a href="../admin/index.html">Адміністратор</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© <span data-year="">2026</span> GameVault</span>
-      <span class="footer-links"><a href="../404.html">Про магазин</a><a href="../404.html">Контакти</a><a href="../cart/checkout.html">Доставка й оплата</a></span>
+      <span>© <span data-year>2026</span> GameVault</span>
+      <span class="footer-links"><a href="../404.html">Про магазин</a><a href="../404.html">Контакти</a><a href="../cart/checkout.html">Оплата</a></span>
     </div>
   </div>
 </footer>
-</body></html>
+<script>window.GV_BASE = "../";</script>
+<script src="../js/api.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/accounts.js"></script>
+<script src="../js/cart.js"></script>
+<script src="../js/notifications.js"></script>
+<script src="../js/support.js"></script>
+</body>
+</html>
