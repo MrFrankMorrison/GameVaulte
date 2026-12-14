@@ -210,16 +210,16 @@
     root.innerHTML =
       '<div class="' + topClass + '"' + topStyle + '>' +
         '<div class="gallery">' +
-          '<div class="gallery__main"><img id="shot-main" src="' + esc(shots[0].src) + '" alt="Зображення гри ' + esc(game.title) + '" width="1280" height="720"></div>' +
+          '<div class="gallery__main"><img id="shot-main" src="' + esc(shots[0].src) + '" alt="Зображення гри ' + esc(game.title) + '" width="1280" height="720" decoding="async"></div>' +
           '<div class="gallery__thumbs" role="group" aria-label="Галерея зображень">' +
             shots.map(function (s, idx) {
               return '<button type="button" data-shot="' + esc(s.src) + '" aria-pressed="' + (idx === 0 ? "true" : "false") + '" aria-label="' + esc(s.label) + '">' +
-                '<img src="' + esc(s.src) + '" alt="" width="320" height="180" loading="lazy"></button>';
+                '<img src="' + esc(s.src) + '" alt="" width="320" height="180" loading="lazy" decoding="async"></button>';
             }).join("") +
           "</div>" +
         "</div>" +
         '<div class="game-info">' +
-          "<h1>" + esc(game.title) + "</h1>" +
+          "<h2 class=\"game-title\">" + esc(game.title) + "</h2>" +
           ratingHTML +
           '<p class="game-price"><strong>' + money(game.price) + "</strong>" + oldPrice + "</p>" +
           '<div class="game-actions">' +

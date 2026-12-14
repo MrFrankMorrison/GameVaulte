@@ -20,7 +20,7 @@
   function addFooterLink() {
     var blocks = document.querySelectorAll(".footer-grid > div");
     for (var i = 0; i < blocks.length; i += 1) {
-      var h = blocks[i].querySelector("h3");
+      var h = blocks[i].querySelector("h2, h3");
       if (!h || h.textContent.trim() !== "Допомога") continue;
       var ul = blocks[i].querySelector("ul");
       if (!ul || ul.querySelector("[data-support-open]")) return;

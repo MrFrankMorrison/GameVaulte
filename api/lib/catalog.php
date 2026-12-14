@@ -1,6 +1,23 @@
 <?php
 declare(strict_types=1);
 
+/** Зменшена копія обкладинки RAWG для карток каталогу. */
+function rawg_resize_url(?string $url, int $width = 640): ?string
+{
+    if (!$url) {
+        return null;
+    }
+    $parts = parse_url($url);
+    if (($parts['host'] ?? '') !== 'media.rawg.io') {
+        return $url;
+    }
+    $path = $parts['path'] ?? '';
+    if (strpos($path, '/media/') !== 0) {
+        return $url;
+    }
+    return 'https://media.rawg.io/media/resize/' . $width . '/-' . substr($path, strlen('/media'));
+}
+
 /** Каталог із БД у форматі, який очікує клієнт. */
 function catalog_games(): array
 {
@@ -67,6 +84,7 @@ function catalog_games(): array
             'rawgUrl'    => $g['rawg_url'],
             'metacritic' => $g['metacritic'] === null ? null : (int)$g['metacritic'],
             'backgroundImage' => $g['background_image'],
+            'coverImage' => rawg_resize_url($g['background_image'], 640),
             'rawgAdded'  => (int)$g['rawg_added'],
             'rawgUpdatedAt' => $g['rawg_updated_at'],
             'screenshots' => $screenshots[$id] ?? [],

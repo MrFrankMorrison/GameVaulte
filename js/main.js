@@ -23,10 +23,15 @@
   }
 
   function money(value) {
-    return Number(value).toLocaleString("uk-UA") + " ₴";
+    var n = Number(value) || 0;
+    return n.toLocaleString("uk-UA", {
+      minimumFractionDigits: n % 1 ? 2 : 0,
+      maximumFractionDigits: 2
+    }) + " ₴";
   }
 
   function cover(game) {
+    if (game && game.coverImage) return game.coverImage;
     if (game && game.backgroundImage) return game.backgroundImage;
     return base + "img/covers/cover-" + game.cover + ".svg";
   }
@@ -110,7 +115,7 @@
   }
 
   var toastTimer = null;
-  function toast(message) {
+  function toast(message, type) {
     var el = $("#gv-toast");
     if (!el) {
       el = document.createElement("div");
@@ -119,12 +124,13 @@
       el.setAttribute("role", "status");
       document.body.appendChild(el);
     }
+    el.className = "toast" + (type === "error" ? " toast--error" : "");
     el.textContent = message;
     el.classList.add("is-visible");
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () {
       el.classList.remove("is-visible");
-    }, 2600);
+    }, 3200);
   }
 
   function gameCard(game) {    var sale = game.oldPrice
@@ -142,7 +148,7 @@
         '<div class="game-card__cover">' +
           sale +
           '<a href="' + link(game) + '" aria-label="' + esc(game.title) + '">' +
-            '<img src="' + cover(game) + '" alt="Обкладинка гри ' + esc(game.title) + '" loading="lazy" width="600" height="400">' +
+            '<img src="' + cover(game) + '" alt="Обкладинка гри ' + esc(game.title) + '" loading="lazy" decoding="async" width="600" height="400">' +
           "</a>" +
         "</div>" +
         '<div class="game-card__body">' +

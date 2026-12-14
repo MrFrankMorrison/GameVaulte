@@ -11,9 +11,8 @@
   function toast(message) { GV.toast(message); }
 
   function fail(err) {
-    toast(err && err.message ? err.message : "Помилка виконання операції");
+    GV.toast(err && err.message ? err.message : "Помилка виконання операції", "error");
   }
-
   function money(value) { return GV.money(value); }
 
   function isAdmin() {
@@ -132,11 +131,12 @@
       var items = (o.items || []).map(function (i) {
         return (i.title || i.id) + (i.qty > 1 ? " ×" + i.qty : "");
       }).join(", ");
+      var statusLabel = { paid: "Оплачено", refunded: "Повернено", pending: "Очікує" };
       html += '<div class="admin-order"><div class="admin-order__head">' +
         "<strong>" + o.id + "</strong><span>" + o.email + "</span>" +
         "<span>" + new Date(o.createdAt).toLocaleString("uk-UA") + "</span>" +
         "<span>" + money(o.total) + "</span>" +
-        '<span class="status ' + (o.status === "paid" ? "status--on" : "status--off") + '">' + o.status + "</span></div>" +
+        '<span class="status ' + (o.status === "paid" ? "status--on" : "status--off") + '">' + (statusLabel[o.status] || o.status) + "</span></div>" +
         '<div class="admin-order__items"><strong>Товари:</strong> ' + items + "</div>" +
         '<div class="admin-order__actions">' +
           '<button class="btn btn-secondary btn-sm" type="button" data-order-action="paid" data-order-id="' + o.id + '">Позначити оплачено</button>' +

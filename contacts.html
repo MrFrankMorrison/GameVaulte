@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Контакти — GameVault</title>
+<meta name="description" content="Контакти підтримки GameVault: e-mail адміністратора та чат-бот на сайті.">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/styles.css">
+
+<link rel="stylesheet" href="css/refresh.css">
+<link rel="preconnect" href="https://media.rawg.io" crossorigin>
+<link rel="dns-prefetch" href="https://media.rawg.io">
+</head>
+<body>
+<a class="skip-link" href="#main">Перейти до вмісту</a>
+<header class="header">
+  <div class="container header-inner">
+    <a class="logo" href="index.html">
+      <img src="img/logo.svg" alt="" width="40" height="40" decoding="async">
+      <span>GameVault</span>
+    </a>
+    <button class="burger" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="site-nav"><span></span></button>
+    <nav class="nav" id="site-nav" aria-label="Головна навігація">
+      <a href="catalog/">Каталог</a>
+      <a href="catalog/?tag=new">Новинки</a>
+      <a href="catalog/?tag=sale">Знижки</a>
+      <a href="catalog/#genres">Жанри</a>
+    </nav>
+    <form class="search" role="search" action="catalog/" method="get">
+      <label class="visually-hidden" for="q">Пошук ігор</label>
+      <input id="q" name="q" type="search" placeholder="Пошук ігор, жанрів…" autocomplete="off">
+      <button type="submit" aria-label="Знайти"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
+    </form>
+    <div class="actions">
+      <a class="cart-link" href="cart/">Кошик <span class="badge" data-cart-count hidden>0</span></a>
+      <a class="icon-link" href="account/login.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg><span>Увійти</span></a>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="container">
+
+<h1 class="page-title">Контакти</h1>
+<div class="about-copy">
+  <p>Маєте питання щодо замовлення, балансу чи бібліотеки? Напишіть адміністратору —
+  відповідь з’явиться в розділі «Сповіщення» вашого кабінету.</p>
+  <h2>Підтримка</h2>
+  <ul class="about-list">
+    <li>E-mail: <a href="mailto:admin@gamevault.ua">admin@gamevault.ua</a></li>
+    <li>Чат-бот «Допомога» — кнопка внизу кожної сторінки.</li>
+    <li>Час відповіді залежить від навантаження адміністратора.</li>
+  </ul>
+  <p><a class="btn btn-primary" href="#support" data-support-open>Відкрити чат підтримки</a></p>
+  <h2>Реквізити</h2>
+  <p>GameVault — навчальний проєкт. Сайт не є комерційним магазином і не приймає
+  реальні платежі; усі операції виконуються в межах навчальної бази даних.</p>
+</div>
+</div>
+</main>
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="logo" href="index.html">
+          <img src="img/logo.svg" alt="" width="36" height="36" decoding="async"><span>GameVault</span>
+        </a>
+        <p class="footer-tagline">Your ultimate gaming archive</p>
+        <p>Магазин відеоігор з особистою бібліотекою та оплатою з балансу гаманця.</p>
+      </div>
+      <div>
+        <h2 class="footer-title">Каталог</h2>
+        <ul>
+          <li><a href="catalog/">Усі ігри</a></li>
+          <li><a href="catalog/?tag=new">Новинки</a></li>
+          <li><a href="catalog/?tag=sale">Знижки</a></li>
+          <li><a href="catalog/?genre=RPG">RPG</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-title">Кабінет</h2>
+        <ul>
+          <li><a href="account/login.html">Вхід</a></li>
+          <li><a href="account/orders.html">Замовлення</a></li>
+          <li><a href="account/library.html">Бібліотека</a></li>
+          <li><a href="cart/">Кошик</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-title">Допомога</h2>
+        <ul>
+          <li><a href="cart/checkout.html">Оплата</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> GameVault</span>
+      <span class="footer-links"><a href="about.html">Про магазин</a><a href="contacts.html">Контакти</a><a href="cart/checkout.html">Оплата</a></span>
+    </div>
+  </div>
+</footer>
+<script>window.GV_BASE = "";</script>
+<script src="js/api.js"></script>
+<script src="js/main.js"></script>
+<script src="js/accounts.js"></script>
+<script src="js/notifications.js"></script>
+<script src="js/support.js"></script>
+</body>
+</html>

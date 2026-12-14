@@ -63,7 +63,7 @@
     return (
       '<article class="cart-item" data-id="' + esc(g.id) + '">' +
         '<a class="cart-item__cover" href="' + GV.link(g) + '" aria-hidden="true" tabindex="-1">' +
-          '<img src="' + GV.cover(g) + '" alt="" width="200" height="200">' +
+          '<img src="' + GV.cover(g) + '" alt="" width="200" height="200" decoding="async">' +
         "</a>" +
         "<div>" +
           '<h3 class="cart-item__title"><a href="' + GV.link(g) + '">' + esc(g.title) + "</a></h3>" +
@@ -210,7 +210,7 @@
       }
       var finalTotal = totals().total;
       if (Number(user.balance) < finalTotal) {
-        GV.toast("Недостатньо балансу гаманця для оформлення замовлення");
+        GV.toast("Недостатньо балансу гаманця для оформлення замовлення", "error");
         return;
       }
 
@@ -228,7 +228,7 @@
         sessionStorage.setItem(ORDER_KEY, res.number);
         window.location.href = "success.html";
       }).catch(function (err) {
-        GV.toast(err.message || "Не вдалося оформити замовлення");
+        GV.toast(err.message || "Не вдалося оформити замовлення", "error");
         if (submit) {
           submit.disabled = false;
           submit.textContent = "Оформити замовлення";
@@ -249,8 +249,12 @@
     var registerForm = $("#register-form");
     if (!loginForm || !registerForm) return;
     var isRegister = name === "register";
-    loginForm.hidden = isRegister;
-    registerForm.hidden = !isRegister;
+    var loginPanel = $("#login-panel");
+    var registerPanel = $("#register-panel");
+    if (loginPanel) loginPanel.hidden = isRegister;
+    if (registerPanel) registerPanel.hidden = !isRegister;
+    loginForm.hidden = false;
+    registerForm.hidden = false;
     $$("[data-auth-tab]").forEach(function (btn) {
       var on = btn.getAttribute("data-auth-tab") === name;
       btn.classList.toggle("is-active", on);
@@ -306,14 +310,14 @@
         GV.accounts.login(emailInput.value.trim().toLowerCase(), passwordInput.value)
           .then(function (user) {
             if (!user) {
-              GV.toast("Невірний e-mail або пароль");
+              GV.toast("Невірний e-mail або пароль", "error");
               if (submit) submit.disabled = false;
               return;
             }
             afterAuth(user);
           })
           .catch(function (err) {
-            GV.toast(err.message || "Невірний e-mail або пароль");
+            GV.toast(err.message || "Невірний e-mail або пароль", "error");
             if (submit) submit.disabled = false;
           });
       });
@@ -330,7 +334,7 @@
         var passwordInput = registerForm.querySelector('input[name="password"]');
         var repeatInput = registerForm.querySelector('input[name="password2"]');
         if (passwordInput.value !== repeatInput.value) {
-          GV.toast("Паролі не збігаються");
+          GV.toast("Паролі не збігаються", "error");
           repeatInput.focus();
           return;
         }
@@ -345,7 +349,7 @@
             afterAuth(user || GV.accounts.currentUser());
           })
           .catch(function (err) {
-            GV.toast(err.message || "Не вдалося створити акаунт");
+            GV.toast(err.message || "Не вдалося створити акаунт", "error");
             if (submit) {
               submit.disabled = false;
               submit.textContent = "Створити акаунт";

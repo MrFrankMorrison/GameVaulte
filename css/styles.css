@@ -940,6 +940,7 @@ legend {
   border-left: 1px solid rgba(241, 242, 234, 0.18);
 }
 
+.footer h2,
 .footer h3 {
   font-family: var(--sans);
   font-size: 13px;
@@ -1530,6 +1531,12 @@ legend {
 .toast.is-visible {
   opacity: 1;
   transform: translate(-50%, 0);
+}
+
+.toast--error {
+  border-color: var(--danger);
+  background: var(--danger);
+  color: #fff;
 }
 
 .catalog-empty {

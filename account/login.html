@@ -48,10 +48,11 @@
     </div>
     <div class="auth__form">
       <div class="auth-tabs" role="tablist" aria-label="Вхід або реєстрація">
-        <button class="auth-tabs__btn is-active" type="button" role="tab" aria-selected="true" aria-controls="login-form" data-auth-tab="login">Вхід</button>
-        <button class="auth-tabs__btn" type="button" role="tab" aria-selected="false" aria-controls="register-form" data-auth-tab="register">Реєстрація</button>
+        <button class="auth-tabs__btn is-active" type="button" role="tab" id="tab-login" aria-selected="true" aria-controls="login-panel" data-auth-tab="login">Вхід</button>
+        <button class="auth-tabs__btn" type="button" role="tab" id="tab-register" aria-selected="false" aria-controls="register-panel" data-auth-tab="register">Реєстрація</button>
       </div>
 
+      <div class="auth-panel" id="login-panel" role="tabpanel" aria-labelledby="tab-login">
       <form id="login-form" onsubmit="return false" novalidate>
         <h1>Вхід</h1>
         <label class="field"><span>E-mail</span><input type="email" name="email" autocomplete="email" placeholder="you@example.com" required></label>
@@ -59,8 +60,10 @@
         <button class="btn btn-primary" type="submit">Увійти</button>
         <p class="field-note">Ще не маєте акаунта? <a href="#register" data-auth-tab-link="register">Зареєструйтеся</a>.</p>
       </form>
+      </div>
 
-      <form id="register-form" onsubmit="return false" novalidate hidden>
+      <div class="auth-panel" id="register-panel" role="tabpanel" aria-labelledby="tab-register" hidden>
+      <form id="register-form" onsubmit="return false" novalidate>
         <h1>Реєстрація</h1>
         <label class="field"><span>E-mail</span><input type="email" name="email" autocomplete="email" placeholder="you@example.com" required></label>
         <label class="field"><span>Пароль</span><input type="password" name="password" autocomplete="new-password" placeholder="Щонайменше 6 символів" minlength="6" required></label>
@@ -68,6 +71,7 @@
         <button class="btn btn-primary" type="submit">Створити акаунт</button>
         <p class="field-note">Реєструючись, ви погоджуєтесь з правилами магазину. Уже маєте акаунт? <a href="#login" data-auth-tab-link="login">Увійдіть</a>.</p>
       </form>
+      </div>
     </div>
   </div>
 </div>
@@ -83,7 +87,7 @@
         <p>Магазин відеоігор з особистою бібліотекою та оплатою з балансу гаманця.</p>
       </div>
       <div>
-        <h3>Каталог</h3>
+        <h2 class="footer-title">Каталог</h2>
         <ul>
           <li><a href="../catalog/">Усі ігри</a></li>
           <li><a href="../catalog/?tag=new">Новинки</a></li>
@@ -92,7 +96,7 @@
         </ul>
       </div>
       <div>
-        <h3>Кабінет</h3>
+        <h2 class="footer-title">Кабінет</h2>
         <ul>
           <li><a href="../account/login.html">Вхід</a></li>
           <li><a href="../account/login.html#register">Реєстрація</a></li>
@@ -102,7 +106,7 @@
         </ul>
       </div>
       <div>
-        <h3>Допомога</h3>
+        <h2 class="footer-title">Допомога</h2>
         <ul>
           <li><a href="../cart/checkout.html">Оплата</a></li>
         </ul>
@@ -110,7 +114,7 @@
     </div>
     <div class="footer-bottom">
       <span>© <span data-year>2026</span> GameVault</span>
-      <span class="footer-links"><a href="../404.html">Про магазин</a><a href="../404.html">Контакти</a><a href="../cart/checkout.html">Оплата</a></span>
+      <span class="footer-links"><a href="../about.html">Про магазин</a><a href="../contacts.html">Контакти</a><a href="../cart/checkout.html">Оплата</a></span>
     </div>
   </div>
 </footer>

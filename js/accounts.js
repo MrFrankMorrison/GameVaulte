@@ -363,7 +363,7 @@
         ratingOptions.push('<option value="' + r + '"' + (row.userRating === r ? " selected" : "") + ">" + r + " / 5</option>");
       }
       return '<article class="library-card" data-library-card="' + window.GV.esc(g.id) + '">' +
-        '<div class="game-card__cover"><img src="' + cover + '" alt="Обкладинка гри ' + window.GV.esc(g.title) + '" width="600" height="400" loading="lazy"></div>' +
+        '<div class="game-card__cover"><img src="' + cover + '" alt="Обкладинка гри ' + window.GV.esc(g.title) + '" width="600" height="400" loading="lazy" decoding="async"></div>' +
         '<div class="game-card__body"><div class="library-card__top"><h3 class="game-card__title"><a href="' + (window.GV ? window.GV.link(g) : base + "catalog/game.html?id=" + g.id) + '">' + window.GV.esc(g.title) + '</a></h3>' +
         '<span class="status ' + (row.status === "completed" ? "status--on" : "status--off") + '">' + statusLabel[row.status] + '</span></div>' +
         '<p class="game-card__meta">Активовано ' + row.activatedAt + " · " + window.GV.esc(g.genre) + '</p>' +
@@ -415,7 +415,8 @@
     }
     rows.forEach(function (o) {
       var count = (o.items || []).reduce(function (n, i) { return n + (i.qty || 1); }, 0);
-      html += '<article class="order-card"><div><h3>Замовлення ' + o.id + '</h3><p>' + new Date(o.createdAt).toLocaleString('uk-UA') + ' · ' + count + ' ' + plural(count, "товар", "товари", "товарів") + ' · ' + window.GV.money(o.total) + '</p></div><span class="status ' + (o.status === 'paid' ? 'status--on' : 'status--off') + '">' + o.status + '</span></article>';
+      var statusLabel = { paid: "Оплачено", refunded: "Повернено", pending: "Очікує" };
+      html += '<article class="order-card"><div><h3>Замовлення ' + o.id + '</h3><p>' + new Date(o.createdAt).toLocaleString('uk-UA') + ' · ' + count + ' ' + plural(count, "товар", "товари", "товарів") + ' · ' + window.GV.money(o.total) + '</p></div><span class="status ' + (o.status === 'paid' ? 'status--on' : 'status--off') + '">' + (statusLabel[o.status] || o.status) + '</span></article>';
     });
     host.innerHTML = html;
   }

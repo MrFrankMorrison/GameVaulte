@@ -8,4 +8,6 @@
   <url><loc>https://gamevault.example/account/orders.html</loc></url>
   <url><loc>https://gamevault.example/account/library.html</loc></url>
   <url><loc>https://gamevault.example/admin/</loc></url>
+  <url><loc>https://gamevault.example/about.html</loc></url>
+  <url><loc>https://gamevault.example/contacts.html</loc></url>
 </urlset>
